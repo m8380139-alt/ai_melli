@@ -1,0 +1,37 @@
+{
+  "prompt": "یه ماشین حساب  بساز",
+  "providers": [
+    "pollinations",
+    "groq",
+    "gemini"
+  ],
+  "mode": "all",
+  "total_time": 9.49,
+  "consensus": "",
+  "responses": [
+    {
+      "provider": "gemini",
+      "desc": "Google Gemini",
+      "model": "gemini-2.0-flash",
+      "status": "error",
+      "error": "HTTP Error 402: Payment Required"
+    },
+    {
+      "provider": "groq",
+      "desc": "Groq (ultra-fast)",
+      "model": "llama-3.1-70b-versatile",
+      "status": "error",
+      "error": "HTTP Error 402: Payment Required"
+    },
+    {
+      "provider": "pollinations",
+      "desc": "Pollinations AI (free)",
+      "model": "openai",
+      "status": "success",
+      "text": "این یک ماشین‌حساب ساده با HTML و JavaScript است. کد را در فایلی مثل `calculator.html` ذخیره کن و در مرورگر بازش کن:\n\n```html\n<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>ماشین‌حساب</title>\n  <style>\n    body {\n      margin: 0;\n      min-height: 100vh;\n      display: grid;\n      place-items: center;\n      background: #f1f5f9;\n      font-family: Tahoma, sans-serif;\n    }\n\n    .calculator {\n      width: 280px;\n      padding: 18px;\n      border-radius: 18px;\n      background: #1e293b;\n      box-shadow: 0 12px 30px #0003;\n    }\n\n    #display {\n      box-sizing: border-box;\n      width: 100%;\n      height: 65px;\n      margin-bottom: 14px;\n      padding: 12px;\n      border: 0;\n      border-radius: 10px;\n      background: #f8fafc;\n      color: #0f172a;\n      font-size: 28px;\n      text-align: left;\n      direction: ltr;\n    }\n\n    .buttons {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: 9px;\n    }\n\n    button {\n      height: 55px;\n      border: 0;\n      border-radius: 10px;\n      background: #334155;\n      color: white;\n      font-size: 20px;\n      cursor: pointer;\n    }\n\n    button:hover { background: #475569; }\n    .operator { background: #f59e0b; }\n    .operator:hover { background: #d97706; }\n    .clear { background: #ef4444; }\n    .equals { background: #22c55e; }\n    .wide { grid-column: span 2; }\n  </style>\n</head>\n<body>\n  <main class=\"calculator\">\n    <input id=\"display\" aria-label=\"نمایشگر ماشین حساب\" value=\"0\" readonly />\n\n    <div class=\"buttons\">\n      <button class=\"clear\" onclick=\"clearDisplay()\">پاک</button>\n      <button onclick=\"deleteLast()\">⌫</button>\n      <button class=\"operator\" onclick=\"chooseOperator('%')\">%</button>\n      <button class=\"operator\" onclick=\"chooseOperator('/')\">÷</button>\n\n      <button onclick=\"append('7')\">7</button>\n      <button onclick=\"append('8')\">8</button>\n      <button onclick=\"append('9')\">9</button>\n      <button class=\"operator\" onclick=\"chooseOperator('*')\">×</button>\n\n      <button onclick=\"append('4')\">4</button>\n      <button onclick=\"append('5')\">5</button>\n      <button onclick=\"append('6')\">6</button>\n      <button class=\"operator\" onclick=\"chooseOperator('-')\">−</button>\n\n      <button onclick=\"append('1')\">1</button>\n      <button onclick=\"append('2')\">2</button>\n      <button onclick=\"append('3')\">3</button>\n      <button class=\"operator\" onclick=\"chooseOperator('+')\">+</button>\n\n      <button class=\"wide\" onclick=\"append('0')\">0</button>\n      <button onclick=\"append('.')\">.</button>\n      <button class=\"equals\" onclick=\"calculate()\">=</button>\n    </div>\n  </main>\n\n  <script>\n    const display = document.getElementById(\"display\");\n    let firstNumber = null;\n    let operator = null;\n    let startNewNumber = true;\n\n    function append(value) {\n      if (startNewNumber) {\n        display.value = value === \".\" ? \"0.\" : value;\n        startNewNumber = false;\n        return;\n      }\n\n      if (value === \".\" && display.value.includes(\".\")) return;\n      display.value += value;\n    }\n\n    function chooseOperator(nextOperator) {\n      const current = Number(display.value);\n\n      if (operator !== null && !startNewNumber) calculate();\n      firstNumber = Number(display.value);\n      operator = nextOperator;\n      startNewNumber = true;\n    }\n\n    function calculate() {\n      if (operator === null || firstNumber === null) return;\n\n      const secondNumber = Number(display.value);\n      let result;\n\n      switch (operator) {\n        case \"+\": result = firstNumber + secondNumber; break;\n        case \"-\": result = firstNumber - secondNumber; break;\n        case \"*\": result = firstNumber * secondNumber; break;\n        case \"/\":\n          if (secondNumber === 0) {\n            display.value = \"خطا\";\n            operator = null;\n            firstNumber = null;\n            startNewNumber = true;\n            return;\n          }\n          result = firstNumber / secondNumber;\n          break;\n        case \"%\": result = firstNumber % secondNumber; break;\n      }\n\n      display.value = String(Number(result.toPrecision(12)));\n      firstNumber = null;\n      operator = null;\n      startNewNumber = true;\n    }\n\n    function clearDisplay() {\n      display.value = \"0\";\n      firstNumber = null;\n      operator = null;\n      startNewNumber = true;\n    }\n\n    function deleteLast() {\n      if (startNewNumber || display.value === \"خطا\") {\n        display.value = \"0\";\n        startNewNumber = true;\n        return;\n      }\n\n      display.value = display.value.length > 1\n        ? display.value.slice(0, -1)\n        : \"0\";\n    }\n  </script>\n</body>\n</html>\n```",
+      "chars": 4708,
+      "words": 434,
+      "time": 9.49
+    }
+  ]
+}
