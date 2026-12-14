@@ -1,0 +1,37 @@
+{
+  "prompt": "یه برنامه ماشین ساب بساز",
+  "providers": [
+    "pollinations",
+    "groq",
+    "gemini"
+  ],
+  "mode": "all",
+  "total_time": 7.19,
+  "consensus": "",
+  "responses": [
+    {
+      "provider": "gemini",
+      "desc": "Google Gemini",
+      "model": "gemini-2.0-flash",
+      "status": "error",
+      "error": "HTTP Error 402: Payment Required"
+    },
+    {
+      "provider": "groq",
+      "desc": "Groq (ultra-fast)",
+      "model": "llama-3.1-70b-versatile",
+      "status": "error",
+      "error": "HTTP Error 402: Payment Required"
+    },
+    {
+      "provider": "pollinations",
+      "desc": "Pollinations AI (free)",
+      "model": "openai",
+      "status": "success",
+      "text": "حتماً! این یک برنامهٔ سادهٔ ماشین‌حساب با پایتون است؛ جمع، تفریق، ضرب و تقسیم را انجام می‌دهد:\n\n```python\ndef calculator():\n    print(\"ماشین‌حساب ساده\")\n    print(\"عملیات: +  -  *  /\")\n    print(\"برای خروج، q را وارد کنید.\")\n\n    while True:\n        first = input(\"\\nعدد اول: \")\n\n        if first.lower() == \"q\":\n            print(\"خدانگهدار!\")\n            break\n\n        operation = input(\"عملیات: \")\n\n        if operation.lower() == \"q\":\n            print(\"خدانگهدار!\")\n            break\n\n        second = input(\"عدد دوم: \")\n\n        try:\n            a = float(first)\n            b = float(second)\n\n            if operation == \"+\":\n                result = a + b\n            elif operation == \"-\":\n                result = a - b\n            elif operation == \"*\":\n                result = a * b\n            elif operation == \"/\":\n                if b == 0:\n                    print(\"تقسیم بر صفر ممکن نیست.\")\n                    continue\n                result = a / b\n            else:\n                print(\"عملیات نامعتبر است.\")\n                continue\n\n            print(\"نتیجه:\", result)\n\n        except ValueError:\n            print(\"لطفاً عدد معتبر وارد کنید.\")\n\n\ncalculator()\n```\n\nکد را در فایلی مثل `calculator.py` ذخیره و با این دستور اجرا کن:\n\n```bash\npython calculator.py\n```\n\nاگر منظورت از «ماشین ساب» یک ماشین یا برنامهٔ دیگری بوده، بگو دقیقاً چه چیزی مدنظرت است.",
+      "chars": 1381,
+      "words": 164,
+      "time": 7.19
+    }
+  ]
+}
